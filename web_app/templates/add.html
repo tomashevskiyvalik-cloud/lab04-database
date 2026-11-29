@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Додавання книги</h2>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST" class="book-form">
+
+    <label>Назва книги</label>
+    <input type="text" name="title" required>
+
+    <label>ISBN</label>
+    <input type="text" name="isbn"
+           pattern="[0-9]{13}" maxlength="13" required>
+
+    <label>Рік видання</label>
+    <input type="number" name="publication_year"
+           min="1" max="2026" required>
+
+    <label>Ціна</label>
+    <input type="number" name="price"
+           min="0.01" step="0.01" required>
+
+    <label>Кількість</label>
+    <input type="number" name="stock_quantity"
+           min="0" required>
+
+    <label>Автор</label>
+    <select name="author_id" required>
+        {% for author in authors %}
+        <option value="{{ author.author_id }}">
+            {{ author.first_name }} {{ author.last_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Видавництво</label>
+    <select name="publisher_id" required>
+        {% for publisher in publishers %}
+        <option value="{{ publisher.publisher_id }}">
+            {{ publisher.publisher_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Жанр</label>
+    <select name="genre_id" required>
+        {% for genre in genres %}
+        <option value="{{ genre.genre_id }}">
+            {{ genre.genre_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Додати книгу</button>
+
+    <a href="{{ url_for('index') }}">Повернутися до каталогу</a>
+
+</form>
+
+{% endblock %}
