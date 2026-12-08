@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BlogSpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>BlogSpace</h1>
+        <p>Інформаційна блог-платформа</p>
+        <nav>
+            <button onclick="loadPosts(1)">Головна</button>
+            <button onclick="showCreate()">Новий пост</button>
+            <button onclick="showStats()">Аналітика</button>
+            <button onclick="showNotifications()">Сповіщення</button>
+            <button onclick="showNearby()">Геопошук</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="panel">
+            <label>Тестовий користувач</label>
+            <select id="currentUser"></select>
+
+            <div class="filters">
+                <input id="search" placeholder="Пошук статей">
+                <input id="tags" placeholder="Теги через кому">
+                <select id="categoryFilter"></select>
+                <button onclick="loadPosts(1)">Знайти</button>
+            </div>
+        </section>
+
+        <section id="message"></section>
+        <section id="content"></section>
+        <section id="pagination"></section>
+    </main>
+
+    <footer>
+        Лабораторна робота №7 — MongoDB та Node.js
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

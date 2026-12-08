@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+header {
+    padding: 35px 20px;
+    text-align: center;
+    background: #172554;
+    border-bottom: 1px solid #334155;
+}
+
+h1 {
+    font-size: 42px;
+    color: #60a5fa;
+    margin: 0;
+}
+
+nav, .filters, .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+main {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+.panel, .post, .detail, .stat {
+    background: #1e293b;
+    padding: 22px;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
+}
+
+input, select, textarea {
+    padding: 12px;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    margin: 5px 0;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.tag {
+    display: inline-block;
+    background: #334155;
+    color: #93c5fd;
+    padding: 5px 9px;
+    border-radius: 20px;
+    margin: 3px;
+    font-size: 12px;
+}
+
+.meta {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.comment {
+    border-left: 3px solid #3b82f6;
+    background: #0f172a;
+    padding: 15px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.replies {
+    margin-left: 18px;
+}
+
+.bar {
+    height: 25px;
+    background: #2563eb;
+    border-radius: 4px;
+    margin: 8px 0 18px;
+}
+
+#pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+#message {
+    color: #93c5fd;
+    padding: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+    .filters input, .filters select {
+        width: 100%;
+    }
+}
